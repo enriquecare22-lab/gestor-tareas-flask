@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Tareas | Dashboard</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f9fafb;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --danger: #ef4444;
+      --success: #10b981;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+
+    /* Estilo de la lista */
+    .lista-tareas {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 2rem;
+    }
+
+    .card-tarea {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-tarea:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Input y Texto */
+    .input-edit {
+      flex-grow: 1;
+      border: 1px solid transparent;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .input-edit:focus {
+      border-color: var(--primary);
+      outline: none;
+      background: #f3f4f6;
+    }
+
+    .hecho .input-edit {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    /* Botonera */
+    .acciones {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    /* Botones Genéricos */
+    button,
+    .btn-link {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-save {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-save:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-done {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-done:hover {
+      opacity: 0.9;
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .btn-delete:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    /* Formulario de Agregar */
+    .form-agregar {
+      display: flex;
+      gap: 0.5rem;
+      background: white;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+    }
+
+    .form-agregar input {
+      flex-grow: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1> Mis Tareas</h1>
+    <form class="form-agregar" action="{{ url_for('route_agregar') }}" method="post">
+      <input type="text" name="texto_tarea" placeholder="Escribe una nueva tarea..." required>
+      <button type="submit" class="btn-save" style="padding: 0.6rem 1.2rem;">Agregar</button>
+    </form>
+
+    <ul class="lista-tareas">
+      {% for tarea in tareas %}
+      <li class="card-tarea{% if tarea.hecho %} hecho{% endif %}">
+
+        <form method="post" action="{{ url_for('route_editar', tarea_id=tarea.id) }}"
+          style="display: flex; gap: 0.5rem;">
+          <input type="text" name="texto_tarea" class="input-edit" value="{{ tarea.texto }}" required>
+          <button type="submit" class="btn-save">Editar</button>
+        </form>
+
+        <div class="acciones">
+          {% if not tarea.hecho %}
+          <a href="{{ url_for('route_completar', tarea_id=tarea.id) }}" class="btn-link btn-done">✓ Completar</a>
+          {% else %}
+          <span style="color: var(--success); font-size: 0.8rem; margin-right: auto;">Terminada</span>
+          {% endif %}
+
+          <form method="post" action="{{ url_for('route_eliminar', tarea_id=tarea.id) }}"
+            onsubmit="return confirm('¿Eliminar esta tarea?');">
+            <button type="submit" class="btn-delete">Eliminar</button>
+          </form>
+        </div>
+
+      </li>
+      {% endfor %}
+    </ul>
+
+
+  </div>
+
+</body>
+
+</html>

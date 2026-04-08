@@ -1,0 +1,20 @@
+{
+  "tareas": [
+    {
+      "id": 1,
+      "texto": "comprar pan",
+      "hecho": true
+    },
+    {
+      "id": 2,
+      "texto": "aprender a programar",
+      "hecho": true
+    },
+    {
+      "id": 4,
+      "texto": "eweweasasa",
+      "hecho": false
+    }
+  ],
+  "siguiente_id": 6
+}
